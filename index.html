@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dan maternjeg jezika</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #1f4ea3, #4aa3ff);
+    color: #333;
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 40px auto;
+    background: rgba(255,255,255,0.95);
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+    animation: fadeIn 1.2s ease-in-out;
+}
+
+h1 {
+    text-align: center;
+    color: #1f4ea3;
+    font-size: 40px;
+    animation: slideDown 1s ease-in-out;
+}
+
+h2 {
+    color: #1f4ea3;
+    margin-top: 40px;
+}
+
+section {
+    margin-bottom: 30px;
+    animation: fadeUp 1s ease forwards;
+}
+
+ul li {
+    margin-bottom: 8px;
+    transition: transform 0.3s;
+}
+
+ul li:hover {
+    transform: translateX(10px);
+    color: #1f4ea3;
+}
+
+.card {
+    background: #f0f6ff;
+    padding: 20px;
+    border-radius: 15px;
+    margin: 15px 0;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: scale(1.03);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 10px;
+    background: #1f4ea3;
+    color: white;
+    cursor: pointer;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #163a7a;
+    transform: scale(1.05);
+}
+
+.quiz {
+    background: #e8f1ff;
+    padding: 20px;
+    border-radius: 15px;
+}
+
+footer {
+    text-align: center;
+    margin-top: 30px;
+    font-weight: bold;
+    color: #1f4ea3;
+    font-size: 18px;
+}
+
+@keyframes fadeIn {
+    from {opacity: 0;}
+    to {opacity: 1;}
+}
+
+@keyframes slideDown {
+    from {transform: translateY(-50px); opacity: 0;}
+    to {transform: translateY(0); opacity: 1;}
+}
+
+@keyframes fadeUp {
+    from {transform: translateY(30px); opacity: 0;}
+    to {transform: translateY(0); opacity: 1;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Dan maternjeg jezika – 21. februar</h1>
+
+<section>
+<p>
+Međunarodni dan maternjeg jezika obilježava se 21. februara s ciljem očuvanja
+jezičke raznolikosti i kulturnog identiteta naroda širom svijeta.
+Jezik nije samo sredstvo komunikacije – on je dio našeg identiteta.
+</p>
+</section>
+
+<section>
+<h2>Historija bosanskog jezika</h2>
+<p>
+Bosanski jezik ima dugu historiju koja seže u srednji vijek. 
+Prvi poznati rječnik bosanskog jezika napisao je 
+Mehmed Hevaji Uskufi 1631. godine.
+Tokom osmanskog, austrougarskog i jugoslavenskog perioda
+jezik se razvijao i obogaćivao.
+</p>
+<p>
+Bosanski jezik danas je jedan od službenih jezika Bosne i Hercegovine.
+Koristi latinicu i ćirilicu i bogat je turcizmima, arabizmima i germanizmima.
+</p>
+</section>
+
+<section>
+<h2>Značajne ličnosti</h2>
+
+<div class="card">
+<strong>Mehmed Hevaji Uskufi</strong> – autor prvog rječnika bosanskog jezika (1631).
+</div>
+
+<div class="card">
+<strong>Mak Dizdar</strong> – jedan od najznačajnijih pjesnika moderne bosanske književnosti.
+</div>
+
+<div class="card">
+<strong>Alija Isaković</strong> – pisac i lingvista, borac za afirmaciju bosanskog jezika.
+</div>
+
+<div class="card">
+<strong>Safvet-beg Bašagić</strong> – pjesnik i historičar, važna figura bošnjačke kulture.
+</div>
+
+</section>
+
+<section>
+<h2>Zašto je maternji jezik važan?</h2>
+<ul>
+<li>Čuva identitet naroda.</li>
+<li>Povezuje generacije.</li>
+<li>Čuva tradiciju i običaje.</li>
+<li>Omogućava izražavanje emocija i misli.</li>
+</ul>
+</section>
+
+<section class="quiz">
+<h2>Kratki kviz o bosanskom jeziku</h2>
+
+<p>1. Kada se obilježava Dan maternjeg jezika?</p>
+<input type="radio" name="q1" value="a"> 21. februar<br>
+<input type="radio" name="q1" value="b"> 1. mart<br>
+
+<p>2. Ko je napisao prvi rječnik bosanskog jezika?</p>
+<input type="radio" name="q2" value="a"> Mak Dizdar<br>
+<input type="radio" name="q2" value="b"> Mehmed Hevaji Uskufi<br>
+
+<br>
+<button onclick="provjeriKviz()">Provjeri odgovore</button>
+<p id="rezultat"></p>
+</section>
+
+<footer>
+Čuvajmo svoj jezik! ❤️
+</footer>
+
+</div>
+
+<script>
+function provjeriKviz() {
+    let bodovi = 0;
+    if(document.querySelector('input[name="q1"]:checked')?.value === "a") bodovi++;
+    if(document.querySelector('input[name="q2"]:checked')?.value === "b") bodovi++;
+    
+    document.getElementById("rezultat").innerHTML = 
+        "Osvojili ste " + bodovi + " / 2 boda!";
+}
+</script>
+
+</body>
+</html>
